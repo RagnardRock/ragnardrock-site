@@ -1,4 +1,4 @@
-// Les versions des outils, tirées des Releases GitHub du dépôt atelier.
+// Les versions des outils, tirées des Releases GitHub du dépôt atelier-releases.
 //
 // 1. /releases.json : la copie faite à la construction du site (toujours là).
 // 2. Puis, en direct, la première page de l'API GitHub pour les versions sorties
@@ -70,7 +70,8 @@ function fusionner(liste) {
   const parTag = new Map(etat.releases.map((r) => [r.tag, r]));
   for (const r of liste) parTag.set(r.tag, r);
   etat.releases = [...parTag.values()]
-    .filter((r) => outilDeTag(r.tag))
+    // Seulement les vraies versions (« tafl-v1.42.0 ») : ni « …-preparation » (fabrication en cours) ni « manuel ».
+    .filter((r) => outilDeTag(r.tag) && /-v\d+\.\d+\.\d+$/.test(r.tag))
     .sort((a, b) => b.date.localeCompare(a.date));
 }
 
@@ -86,17 +87,8 @@ export function versionDe(r) {
   return r.tag.replace(/^.*-v/, '');
 }
 
-// L'installeur Windows d'une version (« Tafl-Setup-1.42.0.exe »).
-export function installeur(r) {
-  return r?.fichiers.find((f) => /-Setup-.*\.exe$/i.test(f.nom)) || null;
-}
-
 const FORMAT_DATE = new Intl.DateTimeFormat('fr-FR', { day: 'numeric', month: 'long', year: 'numeric' });
 
 export function dateLisible(iso) {
   return FORMAT_DATE.format(new Date(iso));
-}
-
-export function tailleLisible(octets) {
-  return `${Math.round(octets / 1024 / 1024)} Mo`;
 }

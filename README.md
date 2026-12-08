@@ -1,6 +1,6 @@
 # ragnardrock.fr
 
-Le site personnel de RagnardRock : les outils de l'[Atelier](https://github.com/RagnardRock/atelier), Ansuz, et la suite.
+Le site personnel de RagnardRock : les outils de l'Atelier, Ansuz, et la suite.
 
 Vue 3 + Vite, site statique, hébergé sur un VPS.
 

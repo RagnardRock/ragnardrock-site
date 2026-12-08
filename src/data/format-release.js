@@ -9,9 +9,6 @@ export function alleger(r) {
     date: r.published_at,
     html: nettoyer(r.body_html || ''),
     url: r.html_url,
-    fichiers: (r.assets || [])
-      .filter((a) => /\.(exe|zip|html)$/i.test(a.name))
-      .map((a) => ({ nom: a.name, url: a.browser_download_url, taille: a.size })),
   };
 }
 

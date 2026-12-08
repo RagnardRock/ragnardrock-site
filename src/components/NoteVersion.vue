@@ -18,7 +18,6 @@ const o = computed(() => outilDeTag(props.release.tag));
       </RouterLink>
       <span class="version">{{ versionDe(release) }}</span>
       <time :datetime="release.date">{{ dateLisible(release.date) }}</time>
-      <a :href="release.url" class="github" target="_blank" rel="noopener">GitHub</a>
     </header>
     <div class="notes" v-html="release.html" />
   </article>
@@ -49,12 +48,6 @@ header {
 time {
   color: var(--discret);
   font-size: 0.85rem;
-}
-
-.github {
-  margin-left: auto;
-  font-size: 0.82rem;
-  color: var(--discret);
 }
 
 .notes {

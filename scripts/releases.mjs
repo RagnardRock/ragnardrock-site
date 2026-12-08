@@ -1,4 +1,4 @@
-// Récupère toutes les Releases du dépôt atelier et les range dans public/releases.json.
+// Récupère toutes les Releases du dépôt atelier-releases et les range dans public/releases.json.
 // Lancé avant chaque construction du site (npm run build) : le site a donc toujours
 // une copie des versions, même si l'API de GitHub ne répond pas chez le visiteur.
 // Le site la complète ensuite en direct (src/data/releases.js).
@@ -10,7 +10,7 @@
 import { writeFile, readFile, mkdir } from 'node:fs/promises';
 import { publiees } from '../src/data/format-release.js';
 
-const DEPOT = 'RagnardRock/atelier';
+const DEPOT = 'RagnardRock/atelier-releases'; // les installeurs seulement : le code est privé
 const SORTIE = new URL('../public/releases.json', import.meta.url);
 
 async function toutes() {
