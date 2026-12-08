@@ -6,7 +6,8 @@
 //   C'est ce qui relie l'outil à ses versions et à ses notes de version.
 // - couleurs : le dégradé de son icône, repris partout sur sa page.
 
-export const DEPOT = 'RagnardRock/atelier';
+// Le dépôt public des installeurs (le code des outils, RagnardRock/atelier, est privé).
+export const DEPOT = 'RagnardRock/atelier-releases';
 
 export const CATEGORIES = [
   { id: 'developpement', nom: 'Développement' },
