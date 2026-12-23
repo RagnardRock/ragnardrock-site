@@ -2,7 +2,6 @@
 import { OUTILS, CATEGORIES, outil, degrade } from '../data/outils.js';
 import CarteOutil from '../components/CarteOutil.vue';
 import IconeOutil from '../components/IconeOutil.vue';
-import Telecharger from '../components/Telecharger.vue';
 
 const hub = outil('atelier');
 const rayons = CATEGORIES.map((c) => ({ ...c, outils: OUTILS.filter((o) => o.categorie === c.id) }));
@@ -22,10 +21,9 @@ const rayons = CATEGORIES.map((c) => ({ ...c, outils: OUTILS.filter((o) => o.cat
     <section class="hub verre" :style="{ '--degrade': degrade(hub) }">
       <IconeOutil :outil="hub" :taille="84" />
       <div class="hub-texte">
-        <h2>Commence par Atelier</h2>
+        <h2>Au centre : Atelier</h2>
         <p>{{ hub.description }}</p>
         <div class="actions">
-          <Telecharger :outil="hub" />
           <RouterLink to="/atelier/atelier" class="bouton">En savoir plus</RouterLink>
         </div>
       </div>
@@ -40,10 +38,6 @@ const rayons = CATEGORIES.map((c) => ({ ...c, outils: OUTILS.filter((o) => o.cat
       </section>
     </div>
 
-    <p class="note-signature">
-      Les installeurs ne sont pas signés par un certificat payant. Si Windows affiche « Windows a protégé votre ordinateur »,
-      clique sur <em>Informations complémentaires</em>, puis <em>Exécuter quand même</em>.
-    </p>
   </main>
 </template>
 
@@ -115,12 +109,6 @@ const rayons = CATEGORIES.map((c) => ({ ...c, outils: OUTILS.filter((o) => o.cat
   gap: 14px;
 }
 
-.note-signature {
-  margin-top: 56px;
-  font-size: 0.88rem;
-  color: var(--discret);
-  max-width: 80ch;
-}
 
 @media (max-width: 640px) {
   .hub {

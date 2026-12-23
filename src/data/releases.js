@@ -86,17 +86,8 @@ export function versionDe(r) {
   return r.tag.replace(/^.*-v/, '');
 }
 
-// L'installeur Windows d'une version (« Tafl-Setup-1.42.0.exe »).
-export function installeur(r) {
-  return r?.fichiers.find((f) => /-Setup-.*\.exe$/i.test(f.nom)) || null;
-}
-
 const FORMAT_DATE = new Intl.DateTimeFormat('fr-FR', { day: 'numeric', month: 'long', year: 'numeric' });
 
 export function dateLisible(iso) {
   return FORMAT_DATE.format(new Date(iso));
-}
-
-export function tailleLisible(octets) {
-  return `${Math.round(octets / 1024 / 1024)} Mo`;
 }

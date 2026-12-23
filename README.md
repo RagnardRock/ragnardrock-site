@@ -10,13 +10,13 @@ Vue 3 + Vite, site statique, hébergé sur un VPS.
 |---|---|
 | `/` | Accueil : Atelier, Ansuz et les dernières versions |
 | `/atelier` | Tous les outils, rangés par catégorie |
-| `/atelier/<outil>` | Une page par outil : captures, points forts, téléchargement de la dernière version, notes de version |
+| `/atelier/<outil>` | Une page par outil : captures, points forts, dernière version, notes de version |
 | `/nouveautes` | Les notes de version de tous les outils (`?outil=tafl` pour un seul) |
 | `/ansuz` | Ansuz, le carnet culturel partagé |
 
 ## Les versions viennent de GitHub
 
-Rien à mettre à jour à la main : les versions, les boutons de téléchargement et les notes
+Rien à mettre à jour à la main : les versions et les notes
 viennent des Releases du dépôt `atelier`.
 
 - À la construction, `scripts/releases.mjs` range toutes les Releases dans `public/releases.json`.

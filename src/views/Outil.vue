@@ -2,9 +2,8 @@
 import { computed } from 'vue';
 import { useRoute } from 'vue-router';
 import { outil, degrade } from '../data/outils.js';
-import { releasesDe, derniere, dateLisible, etat } from '../data/releases.js';
+import { releasesDe, derniere, versionDe, dateLisible, etat } from '../data/releases.js';
 import IconeOutil from '../components/IconeOutil.vue';
-import Telecharger from '../components/Telecharger.vue';
 import Galerie from '../components/Galerie.vue';
 import NoteVersion from '../components/NoteVersion.vue';
 import Introuvable from './Introuvable.vue';
@@ -29,8 +28,7 @@ const r = computed(() => (o.value ? derniere(o.value) : null));
         </div>
       </div>
       <div class="actions">
-        <Telecharger :outil="o" />
-        <span v-if="r" class="date">Sortie le {{ dateLisible(r.date) }}</span>
+        <span v-if="r" class="date">Version {{ versionDe(r) }} · sortie le {{ dateLisible(r.date) }}</span>
       </div>
     </section>
 
@@ -40,9 +38,6 @@ const r = computed(() => (o.value ? derniere(o.value) : null));
         <ul class="points">
           <li v-for="p in o.points" :key="p">{{ p }}</li>
         </ul>
-        <p v-if="o.id !== 'atelier'" class="discret">
-          Il s'installe aussi depuis <RouterLink to="/atelier/atelier">Atelier</RouterLink>, qui le tient à jour.
-        </p>
       </div>
       <Galerie :outil="o" />
     </section>
